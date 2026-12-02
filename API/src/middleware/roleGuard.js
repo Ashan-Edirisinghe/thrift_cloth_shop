@@ -1,9 +1,11 @@
-// Owner: Dev 1 (minimal version). Usage: roleGuard('admin')
+// api/src/middleware/roleGuard.js
 const { AppError } = require('./errorHandler');
 
-module.exports = (...roles) => (req, res, next) => {
-  if (!roles.includes(req.user?.role)) {
-    throw new AppError('You do not have permission to do this', 403, 'FORBIDDEN');
+const authorize = (...allowedRoles) => (req, res, next) => {
+  if (!req.user || !allowedRoles.includes(req.user.role)) {
+    return next(new AppError('Access denied: insufficient permissions', 403, 'FORBIDDEN'));
   }
   next();
 };
+
+module.exports = authorize;
