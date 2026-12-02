@@ -214,7 +214,7 @@ function LoginPage() {
           <div className="rt-fashion-image">
 
             <img
-              src="/images/login-fashion.jpg"
+              src="/login-fashion.jpg"
               alt="Vintage sage green clothing in a sustainable fashion editorial"
             />
 
