@@ -4,5 +4,12 @@ const connectDB = require('./src/config/db');
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => console.log(`API running on http://localhost:${PORT}`));
-connectDB();
+const startServer = async () => {
+  await connectDB();
+  app.listen(PORT, () => console.log(`API running on http://localhost:${PORT}`));
+};
+
+startServer().catch((err) => {
+  console.error('API startup failed:', err.name);
+  process.exit(1);
+});
