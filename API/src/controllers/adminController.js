@@ -2,7 +2,7 @@
 // Express 5 sends errors thrown in async handlers to errorHandler by itself.
 const Product = require('../models/Product');
 const Order = require('../models/Order');
-require('../models/User'); // needed by populate('buyer')
+require('../models/user'); // needed by populate('buyer')
 const mediaService = require('../services/mediaService');
 const { AppError } = require('../middleware/errorHandler');
 const { MAX_PHOTOS } = require('../middleware/upload');
@@ -125,7 +125,7 @@ exports.deleteProduct = async (req, res) => {
 exports.getOrders = async (req, res) => {
   const { status, ...paging } = req.validated.query;
   const filter = status ? { orderStatus: status } : {};
-  res.json(await paginate(Order, filter, paging, (query) => query.populate('buyer', 'fullName email')));
+  res.json(await paginate(Order, filter, paging, (query) => query.populate('buyer', 'name email')));
 };
 
 // FR-4.2: PATCH /admin/orders/:id/tracking
@@ -134,7 +134,7 @@ exports.updateOrderTracking = async (req, res) => {
     req.validated.params.id,
     { $set: req.validated.body },
     { returnDocument: 'after', runValidators: true }
-  ).populate('buyer', 'fullName email');
+  ).populate('buyer', 'name email');
   if (!order) throw new AppError('Order not found', 404, 'ORDER_NOT_FOUND');
   res.json({ success: true, data: order });
 };

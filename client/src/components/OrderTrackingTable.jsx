@@ -33,7 +33,7 @@ function OrderRow({ order, onSaved }) {
         <div className="text-xs text-neutral-500">{new Date(order.createdAt).toLocaleDateString()}</div>
       </td>
       <td className="px-4 py-3">
-        <div>{order.buyer?.fullName || address?.fullName || 'Unknown buyer'}</div>
+        <div>{order.buyer?.name || address?.fullName || 'Unknown buyer'}</div>
         <div className="text-xs text-neutral-500">{order.buyer?.email}</div>
         {address && (
           <div className="text-xs text-neutral-500">
