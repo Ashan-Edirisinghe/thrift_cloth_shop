@@ -1,6 +1,8 @@
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const authRoutes = require('./routes/authRoutes');
+const { errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
 
@@ -24,5 +26,7 @@ app.use((err, req, res, next) => {
     error: { message: err.message || 'Server error' }
   });
 });
+
+app.use('/api/v1', authRoutes);
 
 module.exports = app;
